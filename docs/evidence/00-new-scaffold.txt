@@ -1,0 +1,37 @@
+$ moui new /tmp/moreader-scaffold-check --id moreader --module moui-mbt/moreader --title MoReader --platform web --platform linux --json
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "new",
+  "target": "/tmp/moreader-scaffold-check",
+  "files": [
+    ".gitignore",
+    ".moui/dev.mjs",
+    "README.md",
+    "app/app.mbt",
+    "app/app_test.mbt",
+    "app/moon.pkg",
+    "app/pkg.generated.mbti",
+    "linux_skia/main.mbt",
+    "linux_skia/moon.pkg",
+    "linux_skia/pkg.generated.mbti",
+    "moon.mod",
+    "moon.work",
+    "moui.project.json",
+    "web_wasm/index.html",
+    "web_wasm/main.mbt",
+    "web_wasm/moon.pkg"
+  ]
+}
+exit=0
+
+$ moui new /tmp/moreader-scaffold-check --id moreader --module moui-mbt/moreader --title MoReader --platform web --platform linux --json
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "error": {
+    "kind": "command",
+    "message": "target already exists: /tmp/moreader-scaffold-check"
+  }
+}
+exit=2

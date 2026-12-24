@@ -1,0 +1,11 @@
+[moui dev] building linux_skia (native)
+Artifacts:
+  moui-mbt/moreader/linux_skia  native  /home/chuang/Code/moreader/_build/native/debug/build/linux_skia/linux_skia.exe
+[moui dev] build ready (generation 1)
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "dev",
+  "runner": "/home/chuang/Code/moreader/.moui/dev.mjs",
+  "exitCode": 0
+}

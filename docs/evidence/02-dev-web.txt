@@ -1,0 +1,12 @@
+[moui dev] building web_wasm (wasm-gc)
+[moui dev] web server: http://127.0.0.1:3000/
+Artifacts:
+  moui-mbt/moreader/web_wasm  wasm-gc  /home/chuang/Code/moreader/_build/wasm-gc/debug/build/web_wasm/web_wasm.wasm
+[moui dev] build ready (generation 1)
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "dev",
+  "runner": "/home/chuang/Code/moreader/.moui/dev.mjs",
+  "exitCode": 0
+}

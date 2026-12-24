@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "tool": "agent.validate",
+  "toolVersion": "0.11.2",
+  "project": {
+    "root": "/home/chuang/Code/moreader",
+    "module": "moui-mbt/moreader",
+    "app": "app"
+  },
+  "checks": [
+    {
+      "id": "doctor/moonbit",
+      "status": "pass",
+      "required": true,
+      "summary": "MoonBit CLI is available",
+      "detail": "/home/chuang/.moon/bin/moon",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/skia",
+      "status": "pass",
+      "required": true,
+      "summary": "MoUI Skia package is available",
+      "detail": "/home/chuang/Code/moreader/.mooncakes/wzzc-dev/moui_skia",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/msvc",
+      "status": "skipped",
+      "required": false,
+      "summary": "MSVC is not required by the selected platforms",
+      "detail": "",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/web",
+      "status": "pass",
+      "required": true,
+      "summary": "Node.js is available for web build hooks and the dev runner",
+      "detail": "/home/chuang/.nvm/versions/node/v26.13.0/bin/node",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/wayland",
+      "status": "warn",
+      "required": true,
+      "summary": "Wayland build tools are available, but no active Wayland display is set",
+      "detail": "/usr/bin/wayland-scanner | /usr/bin/pkg-config | packages=wayland-client,wayland-cursor,wayland-protocols",
+      "remediation": "Set WAYLAND_DISPLAY when running native window smoke tests."
+    },
+    {
+      "id": "doctor/android",
+      "status": "skipped",
+      "required": false,
+      "summary": "Android is not required by the selected platforms",
+      "detail": "",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/xcode",
+      "status": "skipped",
+      "required": false,
+      "summary": "Xcode is not required by the selected platforms",
+      "detail": "",
+      "remediation": ""
+    },
+    {
+      "id": "doctor/harmonyos",
+      "status": "skipped",
+      "required": false,
+      "summary": "HarmonyOS is not required by the selected platforms",
+      "detail": "",
+      "remediation": ""
+    },
+    {
+      "id": "build",
+      "status": "pass",
+      "required": true,
+      "summary": "moon check --target native",
+      "detail": "",
+      "remediation": ""
+    },
+    {
+      "id": "test",
+      "status": "pass",
+      "required": true,
+      "summary": "moon test app --target native",
+      "detail": "Total tests: 10, passed: 10, failed: 0.",
+      "remediation": ""
+    },
+    {
+      "id": "verify",
+      "status": "skipped",
+      "required": false,
+      "summary": "no runtime evidence manifests under artifacts/",
+      "detail": "",
+      "remediation": "run the platform verifier on a matching device or host; validate only reads existing evidence"
+    }
+  ],
+  "diagnostics": []
+}

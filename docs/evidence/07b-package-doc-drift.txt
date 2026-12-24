@@ -1,0 +1,34 @@
+$ moui package linux . --dry-run --json
+[package] linux app=Moreader (dry-run)
+  output: /home/chuang/Code/moreader/dist/linux/Moreader
+  files: Moreader, run.sh, Moreader.desktop, moui-package.json
+exit=0
+
+$ moui package linux . --linux-format=deb --dry-run --json
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "package",
+  "platform": "linux",
+  "format": "deb",
+  "dryRun": true,
+  "app": "Moreader",
+  "output": "/home/chuang/Code/moreader/dist/linux/moreader_0.1.0_amd64.deb",
+  "manifest": "/home/chuang/Code/moreader/dist/linux/moreader_0.1.0_amd64.deb.moui-package.json",
+  "files": [
+    "/home/chuang/Code/moreader/dist/linux/moreader_0.1.0_amd64.deb",
+    "/home/chuang/Code/moreader/dist/linux/moreader_0.1.0_amd64.deb.moui-package.json"
+  ],
+  "archiveMembers": [
+    "debian-binary",
+    "control.tar.gz",
+    "data.tar.gz"
+  ],
+  "installFiles": [
+    "/usr/bin/moreader",
+    "/usr/share/applications/moreader.desktop",
+    "/usr/share/doc/moreader/moui-package.json"
+  ],
+  "control": "Package: moreader\nVersion: 0.1.0\nArchitecture: amd64\nMaintainer: MoUI Packaging <moui@wzzc.dev>\nDescription: Moreader\nSection: utils\nPriority: optional\nInstalled-Size: 0\n"
+}
+exit=0

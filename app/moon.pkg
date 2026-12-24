@@ -1,0 +1,17 @@
+import {
+  "Milky2018/xml",
+  "moonbitlang/core/json",
+  "wzzc-dev/moui/views",
+  "wzzc-dev/moui",
+  "wzzc-dev/moui/core",
+  "wzzc-dev/moui/services",
+  "wzzc-dev/moui/views/style",
+  "wzzc-dev/moui_i18n" @i18n,
+  "wzzc-dev/moui_richtext" @richtext,
+}
+
+supported_targets = "+native+wasm-gc"
+
+options(
+  targets: { },
+)

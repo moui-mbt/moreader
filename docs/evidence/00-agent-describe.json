@@ -1,0 +1,979 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "tool": "agent.describe",
+  "toolVersion": "0.11.2",
+  "project": {
+    "root": "/home/chuang/Code/moreader",
+    "module": "moui-mbt/moreader",
+    "app": "app"
+  },
+  "nodes": [
+    {
+      "node_id": "39",
+      "role": "Group",
+      "label": "",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 1080,
+          "height": 720
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 0,
+      "targetable": false
+    },
+    {
+      "node_id": "1",
+      "semantic_id": "moreader.title",
+      "role": "Text",
+      "label": "MoReader",
+      "value": "MoReader",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 20,
+          "y": 20
+        },
+        "size": {
+          "width": 874,
+          "height": 20.953125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "2",
+      "role": "Text",
+      "label": "Local-first RSS reading · offline sample",
+      "value": "Local-first RSS reading · offline sample",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 20,
+          "y": 42.953125
+        },
+        "size": {
+          "width": 874,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "3",
+      "semantic_id": "moreader.theme",
+      "role": "Button",
+      "label": "Dark mode",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 904,
+          "y": 22.4609375
+        },
+        "size": {
+          "width": 96,
+          "height": 32
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "4",
+      "semantic_id": "moreader.locale",
+      "role": "Button",
+      "label": "中文",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 1010,
+          "y": 22.4609375
+        },
+        "size": {
+          "width": 50,
+          "height": 32
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "5",
+      "role": "Text",
+      "label": "Local OPML path",
+      "value": "Local OPML path",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 28,
+          "y": 86.35546875
+        },
+        "size": {
+          "width": 150,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "6",
+      "semantic_id": "moreader.import.path",
+      "role": "TextField",
+      "label": "fixtures/sample.opml",
+      "value": "fixtures/sample.opml",
+      "description": "Local OPML path",
+      "frame": {
+        "origin": {
+          "x": 188,
+          "y": 72.921875
+        },
+        "size": {
+          "width": 360,
+          "height": 42
+        }
+      },
+      "action_count": 4,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "7",
+      "semantic_id": "moreader.import",
+      "role": "Button",
+      "label": "Import OPML",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 558,
+          "y": 77.921875
+        },
+        "size": {
+          "width": 107,
+          "height": 32
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "8",
+      "semantic_id": "moreader.search",
+      "role": "TextField",
+      "label": "Search article titles",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 20,
+          "y": 130.921875
+        },
+        "size": {
+          "width": 240,
+          "height": 40
+        }
+      },
+      "action_count": 3,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "9",
+      "semantic_id": "moreader.results",
+      "role": "Text",
+      "label": "4 of 4 articles",
+      "value": "4 of 4 articles",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 272,
+          "y": 143.9375
+        },
+        "size": {
+          "width": 240,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "10",
+      "role": "Text",
+      "label": "Subscriptions (3)",
+      "value": "Subscriptions (3)",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 190.921875
+        },
+        "size": {
+          "width": 336,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "18",
+      "semantic_id": "moreader.feeds",
+      "role": "List",
+      "label": "Local First Weekly https://example.invalid/local-first.xml Design Systems Notes https://example.invalid/design-systems.xml 中文阅读实验 https://example.invalid/chinese-experiments.xml",
+      "value": "Local First Weekly https://example.invalid/local-first.xml Design Systems Notes https://example.invalid/design-systems.xml 中文阅读实验 https://example.invalid/chinese-experiments.xml",
+      "description": "Subscriptions (3)",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 214.0546875
+        },
+        "size": {
+          "width": 336,
+          "height": 108
+        }
+      },
+      "action_count": 1,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "19",
+      "role": "Separator",
+      "label": "",
+      "value": "",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 330.0546875
+        },
+        "size": {
+          "width": 336,
+          "height": 1
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "20",
+      "role": "Text",
+      "label": "Offline articles (4)",
+      "value": "Offline articles (4)",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 339.0546875
+        },
+        "size": {
+          "width": 336,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "33",
+      "semantic_id": "moreader.articles",
+      "role": "List",
+      "label": "",
+      "value": "",
+      "description": "Offline articles (4)",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 362.1875
+        },
+        "size": {
+          "width": 336,
+          "height": 270
+        }
+      },
+      "action_count": 1,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": true
+    },
+    {
+      "node_id": "23",
+      "semantic_id": "article.offline-1",
+      "role": "Button",
+      "label": "",
+      "value": "",
+      "description": "Local-first reading without a server · Unread",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 362.1875
+        },
+        "size": {
+          "width": 336,
+          "height": 68
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": true
+    },
+    {
+      "node_id": "21",
+      "role": "Text",
+      "label": "Local-first reading without a server",
+      "value": "Local-first reading without a server",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 372.1875
+        },
+        "size": {
+          "width": 316,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "22",
+      "role": "Text",
+      "label": "Local First Weekly · 2026-12-20 · Unread",
+      "value": "Local First Weekly · 2026-12-20 · Unread",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 389.3203125
+        },
+        "size": {
+          "width": 316,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "26",
+      "semantic_id": "article.offline-2",
+      "role": "Button",
+      "label": "",
+      "value": "",
+      "description": "Designing calm offline interfaces · Unread",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 436.1875
+        },
+        "size": {
+          "width": 336,
+          "height": 68
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": true
+    },
+    {
+      "node_id": "24",
+      "role": "Text",
+      "label": "Designing calm offline interfaces",
+      "value": "Designing calm offline interfaces",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 446.1875
+        },
+        "size": {
+          "width": 316,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "25",
+      "role": "Text",
+      "label": "Design Systems Notes · 2026-12-18 · Unread",
+      "value": "Design Systems Notes · 2026-12-18 · Unread",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 463.3203125
+        },
+        "size": {
+          "width": 316,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "29",
+      "semantic_id": "article.offline-3",
+      "role": "Button",
+      "label": "",
+      "value": "",
+      "description": "中文 RSS 离线阅读实验 · Unread",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 510.1875
+        },
+        "size": {
+          "width": 336,
+          "height": 68
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": true
+    },
+    {
+      "node_id": "27",
+      "role": "Text",
+      "label": "中文 RSS 离线阅读实验",
+      "value": "中文 RSS 离线阅读实验",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 520.1875
+        },
+        "size": {
+          "width": 316,
+          "height": 18.823999881744385
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "28",
+      "role": "Text",
+      "label": "中文阅读实验 · 2026-12-16 · Unread",
+      "value": "中文阅读实验 · 2026-12-16 · Unread",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 541.0114998817444
+        },
+        "size": {
+          "width": 316,
+          "height": 17.375999927520752
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "32",
+      "semantic_id": "article.offline-4",
+      "role": "Button",
+      "label": "",
+      "value": "",
+      "description": "Building a tiny OPML importer · Read",
+      "frame": {
+        "origin": {
+          "x": 32,
+          "y": 584.1875
+        },
+        "size": {
+          "width": 336,
+          "height": 68
+        }
+      },
+      "action_count": 2,
+      "focusable": true,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": true
+    },
+    {
+      "node_id": "30",
+      "role": "Text",
+      "label": "Building a tiny OPML importer",
+      "value": "Building a tiny OPML importer",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 594.1875
+        },
+        "size": {
+          "width": 316,
+          "height": 15.1328125
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "31",
+      "role": "Text",
+      "label": "Local First Weekly · 2026-12-14 · Read",
+      "value": "Local First Weekly · 2026-12-14 · Read",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 42,
+          "y": 611.3203125
+        },
+        "size": {
+          "width": 316,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 3,
+      "targetable": false
+    },
+    {
+      "node_id": "36",
+      "semantic_id": "moreader.detail",
+      "role": "Group",
+      "label": "",
+      "value": "",
+      "description": "Select an article on the left to render its Markdown body offline.",
+      "frame": {
+        "origin": {
+          "x": 392,
+          "y": 178.921875
+        },
+        "size": {
+          "width": 668,
+          "height": 470
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "34",
+      "role": "Text",
+      "label": "Choose an article",
+      "value": "Choose an article",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 404,
+          "y": 190.921875
+        },
+        "size": {
+          "width": 644,
+          "height": 27.9375
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": false
+    },
+    {
+      "node_id": "35",
+      "role": "Text",
+      "label": "Select an article on the left to render its Markdown body offline.",
+      "value": "Select an article on the left to render its Markdown body offline.",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 404,
+          "y": 228.859375
+        },
+        "size": {
+          "width": 644,
+          "height": 16.19999999999999
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 2,
+      "targetable": false
+    },
+    {
+      "node_id": "37",
+      "semantic_id": "moreader.status",
+      "role": "Status",
+      "label": "Loaded 4 offline articles from fixtures/sample_feed.json.",
+      "value": "Loaded 4 offline articles from fixtures/sample_feed.json.",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 20,
+          "y": 656.921875
+        },
+        "size": {
+          "width": 1040,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    },
+    {
+      "node_id": "38",
+      "semantic_id": "moreader.paths",
+      "role": "Text",
+      "label": "Offline fixture: fixtures/sample_feed.json · Read state: moreader-read-state.txt",
+      "value": "Offline fixture: fixtures/sample_feed.json · Read state: moreader-read-state.txt",
+      "description": "",
+      "frame": {
+        "origin": {
+          "x": 20,
+          "y": 672.890625
+        },
+        "size": {
+          "width": 1040,
+          "height": 13.96875
+        }
+      },
+      "action_count": 0,
+      "focusable": false,
+      "disabled": false,
+      "selected": false,
+      "checked": false,
+      "expanded": false,
+      "depth": 1,
+      "targetable": false
+    }
+  ],
+  "targets": [
+    {
+      "address": {
+        "semanticId": "moreader.theme"
+      },
+      "nodeId": "3",
+      "semanticId": "moreader.theme",
+      "role": "Button",
+      "label": "Dark mode",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "moreader.locale"
+      },
+      "nodeId": "4",
+      "semanticId": "moreader.locale",
+      "role": "Button",
+      "label": "中文",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "moreader.import.path"
+      },
+      "nodeId": "6",
+      "semanticId": "moreader.import.path",
+      "role": "TextField",
+      "label": "fixtures/sample.opml",
+      "actionCount": 4,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "moreader.import"
+      },
+      "nodeId": "7",
+      "semanticId": "moreader.import",
+      "role": "Button",
+      "label": "Import OPML",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "moreader.search"
+      },
+      "nodeId": "8",
+      "semanticId": "moreader.search",
+      "role": "TextField",
+      "label": "Search article titles",
+      "actionCount": 3,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "moreader.feeds"
+      },
+      "nodeId": "18",
+      "semanticId": "moreader.feeds",
+      "role": "List",
+      "label": "Local First Weekly https://example.invalid/local-first.xml Design Systems Notes https://example.invalid/design-systems.xml 中文阅读实验 https://example.invalid/chinese-experiments.xml",
+      "actionCount": 1,
+      "focusable": false
+    },
+    {
+      "address": {
+        "semanticId": "moreader.articles"
+      },
+      "nodeId": "33",
+      "semanticId": "moreader.articles",
+      "role": "List",
+      "label": "",
+      "actionCount": 1,
+      "focusable": false
+    },
+    {
+      "address": {
+        "semanticId": "article.offline-1"
+      },
+      "nodeId": "23",
+      "semanticId": "article.offline-1",
+      "role": "Button",
+      "label": "",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "article.offline-2"
+      },
+      "nodeId": "26",
+      "semanticId": "article.offline-2",
+      "role": "Button",
+      "label": "",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "article.offline-3"
+      },
+      "nodeId": "29",
+      "semanticId": "article.offline-3",
+      "role": "Button",
+      "label": "",
+      "actionCount": 2,
+      "focusable": true
+    },
+    {
+      "address": {
+        "semanticId": "article.offline-4"
+      },
+      "nodeId": "32",
+      "semanticId": "article.offline-4",
+      "role": "Button",
+      "label": "",
+      "actionCount": 2,
+      "focusable": true
+    }
+  ],
+  "summary": {
+    "root_role": "Group",
+    "node_count": 32,
+    "focusable_count": 9,
+    "action_count": 23,
+    "max_depth": 4,
+    "selected_count": 0,
+    "checked_count": 0,
+    "expanded_count": 0,
+    "invalid_count": 0,
+    "required_count": 0,
+    "described_count": 8,
+    "returnedNodes": 32,
+    "targets": 11,
+    "truncated": false
+  },
+  "diagnostics": [
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: damage accumulated across paint passes",
+      "source": "runtime",
+      "frame": "1",
+      "detail": "build=1 paint_pass=2 damage=full"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "steps": [
+    {
+      "assert": {
+        "contains": "Loaded 4 offline articles from fixtures/sample_feed.json."
+      }
+    },
+    {
+      "assert": {
+        "present": {
+          "semanticId": "article.offline-3"
+        }
+      }
+    },
+    {
+      "assert": {
+        "contains": "Building a tiny OPML importer · Read"
+      }
+    },
+    {
+      "screenshot": "initial"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.import.path"
+        },
+        "kind": "SetText",
+        "text": " fixtures/sample.opml "
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "fixtures/sample.opml"
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.import"
+        },
+        "kind": "Activate"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "Imported 3 feeds. URLs are stored as metadata and never fetched."
+      }
+    },
+    {
+      "assert": {
+        "contains": "Subscriptions (3)"
+      }
+    },
+    {
+      "screenshot": "opml-imported"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.search"
+        },
+        "kind": "SetText",
+        "text": "中文"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "中文 RSS 离线阅读实验"
+      }
+    },
+    {
+      "assert": {
+        "contains": "1 of 4 articles"
+      }
+    },
+    {
+      "assert": {
+        "absent": {
+          "semanticId": "article.offline-1"
+        }
+      }
+    },
+    {
+      "screenshot": "search-zh"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.search"
+        },
+        "kind": "SetText",
+        "text": "no-match"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "No offline articles match this title search."
+      }
+    },
+    {
+      "assert": {
+        "contains": "0 of 4 articles"
+      }
+    },
+    {
+      "screenshot": "search-empty"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.search"
+        },
+        "kind": "SetText",
+        "text": ""
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "4 of 4 articles"
+      }
+    },
+    {
+      "assert": {
+        "present": {
+          "semanticId": "article.offline-1"
+        }
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "article.offline-1"
+        },
+        "kind": "Activate"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "A reader can feel fast even when it is completely offline."
+      }
+    },
+    {
+      "assert": {
+        "contains": "Local-first reading without a server · Read"
+      }
+    },
+    {
+      "assert": {
+        "present": {
+          "semanticId": "moreader.back"
+        }
+      }
+    },
+    {
+      "screenshot": "article-detail"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.back"
+        },
+        "kind": "Activate"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "Back to the offline article list."
+      }
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.theme"
+        },
+        "kind": "Activate"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "Dark theme enabled."
+      }
+    },
+    {
+      "assert": {
+        "contains": "Light mode"
+      }
+    },
+    {
+      "screenshot": "dark-theme"
+    },
+    {
+      "action": {
+        "target": {
+          "semanticId": "moreader.locale"
+        },
+        "kind": "Activate"
+      }
+    },
+    {
+      "wait": {
+        "ms": 120,
+        "frames": 2
+      }
+    },
+    {
+      "assert": {
+        "contains": "界面语言：中文。"
+      }
+    },
+    {
+      "assert": {
+        "contains": "本地 OPML 路径"
+      }
+    },
+    {
+      "assert": {
+        "contains": "离线文章 (4)"
+      }
+    },
+    {
+      "assert": {
+        "contains": "从左侧选择文章，在离线状态下渲染 Markdown 正文。"
+      }
+    },
+    {
+      "screenshot": "dark-chinese"
+    }
+  ]
+}

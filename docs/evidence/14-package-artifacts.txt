@@ -1,0 +1,80 @@
+$ find dist/linux/Moreader dist/web/moreader -maxdepth 1 -type f -printf '%p %s bytes\n' | sort
+dist/linux/Moreader/Moreader 28969992 bytes
+dist/linux/Moreader/Moreader.desktop 113 bytes
+dist/linux/Moreader/moui-package.json 299 bytes
+dist/linux/Moreader/run.sh 85 bytes
+dist/web/moreader/browser_runtime.js 83631 bytes
+dist/web/moreader/canvas2d_runtime.js 67907 bytes
+dist/web/moreader/index.html 825 bytes
+dist/web/moreader/moui-package.json 372 bytes
+dist/web/moreader/runtime.js 141734 bytes
+dist/web/moreader/web_wasm.wasm 1655365 bytes
+
+$ sha256sum dist/linux/Moreader/Moreader dist/linux/Moreader/moui-package.json dist/web/moreader/web_wasm.wasm dist/web/moreader/moui-package.json
+6f8785848fb024f607c67f5178d77192f028c05f9818e840ba24527b427e90a2  dist/linux/Moreader/Moreader
+ba645329d6881f55bc7f87d345ef5ebb36f2487151f220d8ccf9d244951dd6c2  dist/linux/Moreader/moui-package.json
+38098f852b34a4d04771c9b27058314fe071e805c2358144b83532dad913f958  dist/web/moreader/web_wasm.wasm
+02708ef48b81f1bb11beecb17e5f22387b0ecc829eae8f41b7166d290a5478a8  dist/web/moreader/moui-package.json
+
+--- dist/linux/Moreader/moui-package.json ---
+{
+  "schemaVersion": 1,
+  "platform": "linux",
+  "outputKind": "native-bundle",
+  "appName": "Moreader",
+  "moonPackage": "linux_skia",
+  "version": "0.1.0",
+  "buildNumber": "1",
+  "executable": "Moreader",
+  "bundleName": "Moreader",
+  "runtimeFiles": [
+    "run.sh",
+    "Moreader.desktop"
+  ]
+}
+
+--- dist/web/moreader/moui-package.json ---
+{
+  "schemaVersion": 1,
+  "platform": "web",
+  "outputKind": "static-bundle",
+  "appName": "Moreader",
+  "moonPackage": "web_wasm",
+  "version": "0.1.0",
+  "buildNumber": "1",
+  "executable": "web_wasm.wasm",
+  "bundleName": "moreader",
+  "runtimeFiles": [
+    "index.html",
+    "web_wasm.wasm",
+    "runtime.js",
+    "browser_runtime.js",
+    "canvas2d_runtime.js"
+  ]
+}
+
+--- dist/web/moreader/index.html ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoReader</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body, #canvas-host { width: 100%; height: 100%; margin: 0; }
+      body { overflow: hidden; background: #f6f7f9; }
+      canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-host" aria-label="MoUI canvas host"></div>
+    <script type="module">
+      import { bootMouiWasmGcApp } from "./runtime.js";
+      bootMouiWasmGcApp({
+        wasmUrl: new URL("./web_wasm.wasm", import.meta.url),
+        canvasHost: "#canvas-host",
+      }).catch(error => console.error(error));
+    </script>
+  </body>
+</html>

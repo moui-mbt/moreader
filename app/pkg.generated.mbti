@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moui-mbt/moreader/app"
+
+import {
+  "wzzc-dev/moui/core",
+  "wzzc-dev/moui/services",
+}
+
+// Values
+pub fn filtered_articles(Model) -> Array[Article]
+
+pub fn parse_feed_json(String) -> Result[Array[Article], String]
+
+pub fn parse_opml(String) -> Result[Array[Feed], String]
+
+pub fn parse_read_state(String) -> Array[String]
+
+pub fn program() -> @core.Program[Model, Msg]
+
+pub fn program_with_environment(@services.AppEnvironment) -> @core.Program[Model, Msg]
+
+pub fn serialize_read_state(Array[String]) -> String
+
+pub fn update(Model, Msg, @services.AppEnvironment) -> (Model, @core.Effect[Msg])
+
+pub fn view(Model) -> @core.View[Msg]
+
+// Errors
+
+// Types and methods
+pub struct Article {
+  id : String
+  title : String
+  feed : String
+  published : String
+  body : String
+}
+
+pub struct Feed {
+  title : String
+  xml_url : String
+}
+
+pub struct Model {
+  articles : Array[Article]
+  feeds : Array[Feed]
+  query : String
+  import_path : String
+  selected_id : String?
+  read_ids : Array[String]
+  dark : Bool
+  locale : String
+  status : Status
+  article_offset : @core.Point
+  feeds_offset : @core.Point
+  detail_offset : @core.Point
+}
+pub fn Model::new() -> Self
+
+pub(all) enum Msg {
+  QueryChanged(String)
+  ImportPathChanged(String)
+  ImportRequested
+  ImportTextLoaded(String)
+  ImportFailed(String)
+  ImportCancelled
+  ArticleFixtureLoaded(String)
+  ArticleFixtureFailed(String)
+  ArticleFixtureCancelled
+  ReadStateLoaded(String)
+  ReadStateMissing
+  ReadStateReadFailed(String)
+  OpenArticle(String)
+  BackToList
+  ReadStateWriteSucceeded
+  ReadStateWriteFailed(String)
+  ReadStateWriteCancelled
+  ToggleTheme
+  ToggleLocale
+  ArticleScrolled(@core.Point)
+  FeedsScrolled(@core.Point)
+  DetailScrolled(@core.Point)
+}
+
+pub enum Status {
+  Ready
+  ArticlesLoaded(Int32)
+  ArticlesFallback(String)
+  OpmlImporting
+  OpmlLoaded(Int32)
+  OpmlFailed(String)
+  OpmlEmptyPath
+  OpmlCancelled
+  ArticleOpened(String)
+  BackToList
+  ReadStateLoaded(Int32)
+  ReadStateMissing
+  ReadStateReadFailed(String)
+  ReadStateSaved(Int32)
+  ReadStateSaveFailed(String)
+  ReadStateSaveCancelled
+  ThemeChanged(Bool)
+  LocaleChanged(String)
+}
+
+// Type aliases
+
+// Traits

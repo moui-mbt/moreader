@@ -1,0 +1,19 @@
+$ LIBRARY_PATH="$HOME/.local/lib" moui package linux . --json
+/home/chuang/Code/moreader/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c: In function ‘cancellation_signal_handler’:
+/home/chuang/Code/moreader/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c:471:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  471 |     write(pool.notify_send, &data, sizeof(data));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Finished. moon: ran 176 tasks, now up to date
+Artifacts:
+  moui-mbt/moreader/linux_skia  native  /home/chuang/Code/moreader/_build/native/release/build/linux_skia/linux_skia.exe
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "package",
+  "platform": "linux",
+  "app": "Moreader",
+  "output": "/home/chuang/Code/moreader/dist/linux/Moreader",
+  "validation": "manifest validation skipped (validator script not found)"
+}
+
+exit=0

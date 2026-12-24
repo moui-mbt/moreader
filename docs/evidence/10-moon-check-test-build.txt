@@ -1,0 +1,27 @@
+$ moon check app --target native
+Finished. moon: no work to do
+exit=0
+
+$ moon check app --target wasm-gc
+Finished. moon: ran 2 tasks, now up to date
+exit=0
+
+$ moon test app --target native
+Total tests: 10, passed: 10, failed: 0.
+exit=0
+
+$ moon test app --target wasm-gc
+Total tests: 10, passed: 10, failed: 0.
+exit=0
+
+$ moon build web_wasm --target wasm-gc
+Finished. moon: no work to do
+Artifacts:
+  moui-mbt/moreader/web_wasm  wasm-gc  /home/chuang/Code/moreader/_build/wasm-gc/debug/build/web_wasm/web_wasm.wasm
+exit=0
+
+$ LIBRARY_PATH="$HOME/.local/lib" moon build linux_skia --target native
+Finished. moon: no work to do
+Artifacts:
+  moui-mbt/moreader/linux_skia  native  /home/chuang/Code/moreader/_build/native/debug/build/linux_skia/linux_skia.exe
+exit=0

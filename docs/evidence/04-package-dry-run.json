@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "package",
+  "status": "dry-run",
+  "projectRoot": "/home/chuang/Code/moreader",
+  "project": {
+    "id": "moreader",
+    "title": "MoReader",
+    "module": "moui-mbt/moreader",
+    "mouiVersion": "0.11.2",
+    "bundleId": null
+  },
+  "version": "0.11.2",
+  "platforms": [
+    "web",
+    "linux"
+  ],
+  "artifacts": [
+    {
+      "platform": "web",
+      "outputKind": "web-bundle",
+      "outputPath": "/home/chuang/Code/moreader/dist/web",
+      "buildRequested": false,
+      "signing": {
+        "status": "host-required",
+        "signature": null
+      },
+      "notarization": {
+        "status": "host-required"
+      },
+      "installer": {
+        "status": "host-specific"
+      },
+      "updateManifest": {
+        "status": "not-configured"
+      }
+    },
+    {
+      "platform": "linux",
+      "outputKind": "native-bundle",
+      "outputPath": "/home/chuang/Code/moreader/dist/linux",
+      "buildRequested": false,
+      "signing": {
+        "status": "host-required",
+        "signature": null
+      },
+      "notarization": {
+        "status": "host-required"
+      },
+      "installer": {
+        "status": "host-specific"
+      },
+      "updateManifest": {
+        "status": "not-configured"
+      }
+    }
+  ],
+  "release": {
+    "signing": "host-required",
+    "notarization": "host-required",
+    "installers": "host-specific",
+    "updateManifest": "not-configured"
+  }
+}

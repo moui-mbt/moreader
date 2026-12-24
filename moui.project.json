@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "moreader",
+  "title": "MoReader",
+  "module": "moui-mbt/moreader",
+  "mouiVersion": "0.11.2",
+  "renderer": "skia",
+  "platforms": [
+    "web",
+    "linux"
+  ],
+  "fileAssociations": [],
+  "urlSchemes": []
+}

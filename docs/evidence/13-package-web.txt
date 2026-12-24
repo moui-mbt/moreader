@@ -1,0 +1,20 @@
+$ moui package web . --json
+Finished. moon: ran 62 tasks, now up to date
+Artifacts:
+  moui-mbt/moreader/web_wasm  wasm-gc  /home/chuang/Code/moreader/_build/wasm-gc/release/build/web_wasm/web_wasm.wasm
+Finished. moon: no work to do
+Artifacts:
+  moui-mbt/moreader/web_wasm  wasm-gc  /home/chuang/Code/moreader/_build/wasm-gc/release/build/web_wasm/web_wasm.wasm
+[build] warning: native strip skipped: strip failed with exit code 1
+[build] warning: native strip skipped: strip failed with exit code 1
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "package",
+  "platform": "web",
+  "app": "Moreader",
+  "output": "/home/chuang/Code/moreader/dist/web/moreader",
+  "validation": "web bundle written (standalone fallback)"
+}
+
+exit=0

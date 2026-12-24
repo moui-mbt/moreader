@@ -1,0 +1,32 @@
+{
+  "articles": [
+    {
+      "id": "offline-1",
+      "title": "Local-first reading without a server",
+      "feed": "Local First Weekly",
+      "published": "2026-12-20",
+      "body": "# Local-first reading without a server\n\nA reader can feel fast even when it is completely offline. This spike keeps every article in a local fixture and treats the network as a later feature.\n\n## Two small habits\n\n- Keep read state in a plain local file.\n- Import subscriptions from an OPML document.\n\n> The useful part of local-first software is that the core experience does not wait for a connection.\n\n`moon check` and `moon test` confirm the reducer before the app reaches a renderer."
+    },
+    {
+      "id": "offline-2",
+      "title": "Designing calm offline interfaces",
+      "feed": "Design Systems Notes",
+      "published": "2026-12-18",
+      "body": "# Designing calm offline interfaces\n\nOffline tools should explain their state without making absence feel like an error.\n\n## Feedback that stays close\n\n1. Show the active query.\n2. Mark read articles directly in the list.\n3. Keep destructive actions out of the reading path.\n\nA restrained palette, clear typography, and predictable focus make the reader easy to scan.\n\n**Offline does not mean disconnected from the reader's needs.**"
+    },
+    {
+      "id": "offline-3",
+      "title": "中文 RSS 离线阅读实验",
+      "feed": "中文阅读实验",
+      "published": "2026-12-16",
+      "body": "# 中文 RSS 离线阅读实验\n\n本地优先意味着：即使没有网络，阅读、搜索和已读记录仍然可以工作。\n\n## 本轮验证内容\n\n- 从本地 OPML 文件导入订阅列表\n- 在离线文章列表中按标题搜索\n- 打开文章并保存已读状态\n\n> 这是一个面向外部采用者路径的最小产品切片，而不是完整的 RSS 客户端。\n\n**搜索和阅读都不依赖远程服务。**"
+    },
+    {
+      "id": "offline-4",
+      "title": "Building a tiny OPML importer",
+      "feed": "Local First Weekly",
+      "published": "2026-12-14",
+      "body": "# Building a tiny OPML importer\n\nOPML is a small XML format for exchanging subscription lists. For this MVP we only need feed titles and `xmlUrl` values.\n\n## MVP rules\n\n- Ignore ordinary folders without `xmlUrl`.\n- Accept both opening and self-closing outlines.\n- Decode XML entities with the parser.\n\nNo HTTP client is involved: imported URLs are stored as metadata and are not fetched.\n\n```text\noutline text=\"Feed title\" xmlUrl=\"https://example.invalid/feed.xml\"\n```"
+    }
+  ]
+}

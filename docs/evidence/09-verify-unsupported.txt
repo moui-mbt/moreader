@@ -1,0 +1,21 @@
+$ moui verify web moreader --json
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "error": {
+    "kind": "command",
+    "message": "unsupported platform for moui verify: web"
+  }
+}
+exit=2
+
+$ moui verify linux moreader --json
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "error": {
+    "kind": "command",
+    "message": "unsupported platform for moui verify: linux"
+  }
+}
+exit=2

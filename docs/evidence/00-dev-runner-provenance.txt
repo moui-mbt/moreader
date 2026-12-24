@@ -1,0 +1,13 @@
+$ sha256sum .moui/dev.mjs /tmp/moreader-scaffold-check/.moui/dev.mjs /home/chuang/Code/MoUI/scripts/moui-dev.mjs
+d67bea460c0f8117ce651e84d5689049a7949a42b848a4d5951ffa1a57d15e31  .moui/dev.mjs
+d67bea460c0f8117ce651e84d5689049a7949a42b848a4d5951ffa1a57d15e31  /tmp/moreader-scaffold-check/.moui/dev.mjs
+76802c419a7ec0eea09f71838bea93f6634f29a202bf624f04c63dc254a100f0  /home/chuang/Code/MoUI/scripts/moui-dev.mjs
+
+$ wc -c ...
+ 6521 .moui/dev.mjs
+ 6521 /tmp/moreader-scaffold-check/.moui/dev.mjs
+36707 /home/chuang/Code/MoUI/scripts/moui-dev.mjs
+49749 total
+
+$ cmp .moui/dev.mjs /tmp/moreader-scaffold-check/.moui/dev.mjs
+identical (exit=0)

@@ -1,0 +1,16 @@
+$ moon run --manifest /home/chuang/Code/MoUI/tools/moui/moon.mod -- --version
+error: unexpected argument '--manifest' found
+
+  tip: a similar argument exists: '--warn-list'
+  tip: to pass '--manifest' as a value, use '-- --manifest'
+
+Usage: moon run <PACKAGE_OR_MBT_FILE|-e <SCRIPT>> <--debug|--release|--strip|--no-strip|--target <TARGET>|--enable-coverage|--sort-input|--output-wat|--deny-warn|--no-render|--output-json|--warn-list <WARN_LIST>|--enable-value-tracing|--jobs <JOBS>|--render-no-loc <MIN_LEVEL>|--diagnostic-limit <N>> [ARGS]...
+
+For more information, try '--help'.
+exit=2
+
+$ moui --version
+moui 0.11.2
+default moui dependency: wzzc-dev/moui@0.11.2
+(CLI version and dependency version are independent)
+exit=0

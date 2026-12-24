@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>MoReader Sample Subscriptions</title>
+  </head>
+  <body>
+    <outline text="Local First Weekly" title="Local First Weekly" type="rss" xmlUrl="https://example.invalid/local-first.xml"/>
+    <outline text="Design Systems Notes" title="Design Systems Notes" type="rss" xmlUrl="https://example.invalid/design-systems.xml"/>
+    <outline text="中文阅读实验" title="中文阅读实验" type="rss" xmlUrl="https://example.invalid/chinese-experiments.xml"/>
+  </body>
+</opml>

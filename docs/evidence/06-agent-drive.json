@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "tool": "agent.drive",
+  "toolVersion": "0.11.2",
+  "project": {
+    "root": "/home/chuang/Code/moreader",
+    "module": "moui-mbt/moreader",
+    "app": "app"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Loaded 4 offline articles from fixtures/sample_feed.json."
+    },
+    {
+      "index": 1,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "present",
+      "message": "1 target(s)"
+    },
+    {
+      "index": 2,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Building a tiny OPML importer · Read"
+    },
+    {
+      "index": 3,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "initial.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 4,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "SetText",
+      "before": "1",
+      "after": "2",
+      "pendingWork": true
+    },
+    {
+      "index": 5,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 6,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "fixtures/sample.opml"
+    },
+    {
+      "index": 7,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "Activate",
+      "before": "2",
+      "after": "3",
+      "pendingWork": true
+    },
+    {
+      "index": 8,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 9,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Imported 3 feeds. URLs are stored as metadata and never fetched."
+    },
+    {
+      "index": 10,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Subscriptions (3)"
+    },
+    {
+      "index": 11,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "opml-imported.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 12,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "SetText",
+      "before": "3",
+      "after": "4",
+      "pendingWork": true
+    },
+    {
+      "index": 13,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 14,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "中文 RSS 离线阅读实验"
+    },
+    {
+      "index": 15,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "1 of 4 articles"
+    },
+    {
+      "index": 16,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "absent",
+      "message": "0 targets"
+    },
+    {
+      "index": 17,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "search-zh.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 18,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "SetText",
+      "before": "4",
+      "after": "5",
+      "pendingWork": true
+    },
+    {
+      "index": 19,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 20,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "No offline articles match this title search."
+    },
+    {
+      "index": 21,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "0 of 4 articles"
+    },
+    {
+      "index": 22,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "search-empty.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 23,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "SetText",
+      "before": "5",
+      "after": "6",
+      "pendingWork": true
+    },
+    {
+      "index": 24,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 25,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "4 of 4 articles"
+    },
+    {
+      "index": 26,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "present",
+      "message": "1 target(s)"
+    },
+    {
+      "index": 27,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "Activate",
+      "before": "6",
+      "after": "7",
+      "pendingWork": true
+    },
+    {
+      "index": 28,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 29,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "A reader can feel fast even when it is completely offline."
+    },
+    {
+      "index": 30,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Local-first reading without a server · Read"
+    },
+    {
+      "index": 31,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "present",
+      "message": "1 target(s)"
+    },
+    {
+      "index": 32,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "article-detail.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 33,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "Activate",
+      "before": "7",
+      "after": "8",
+      "pendingWork": true
+    },
+    {
+      "index": 34,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 35,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Back to the offline article list."
+    },
+    {
+      "index": 36,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "Activate",
+      "before": "8",
+      "after": "9",
+      "pendingWork": true
+    },
+    {
+      "index": 37,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 38,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Dark theme enabled."
+    },
+    {
+      "index": 39,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "Light mode"
+    },
+    {
+      "index": 40,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "dark-theme.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    },
+    {
+      "index": 41,
+      "kind": "action",
+      "status": "pass",
+      "actionKind": "Activate",
+      "before": "9",
+      "after": "10",
+      "pendingWork": true
+    },
+    {
+      "index": 42,
+      "kind": "wait",
+      "status": "pass",
+      "frames": 2,
+      "ms": 120
+    },
+    {
+      "index": 43,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "界面语言：中文。"
+    },
+    {
+      "index": 44,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "本地 OPML 路径"
+    },
+    {
+      "index": 45,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "离线文章 (4)"
+    },
+    {
+      "index": 46,
+      "kind": "assert",
+      "status": "pass",
+      "assertion": "contains",
+      "message": "从左侧选择文章，在离线状态下渲染 Markdown 正文。"
+    },
+    {
+      "index": 47,
+      "kind": "screenshot",
+      "status": "pass",
+      "file": "dark-chinese.rgba",
+      "width": 2160,
+      "height": 1440,
+      "rowBytes": 8640
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "initial",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/initial.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "opml-imported",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/opml-imported.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "search-zh",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/search-zh.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "search-empty",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/search-empty.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "article-detail",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/article-detail.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "dark-theme",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/dark-theme.png",
+      "width": 2160,
+      "height": 1440
+    },
+    {
+      "name": "dark-chinese",
+      "path": "/home/chuang/Code/moreader/docs/evidence/drive-screenshots/dark-chinese.png",
+      "width": 2160,
+      "height": 1440
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: damage accumulated across paint passes",
+      "source": "runtime",
+      "frame": "1",
+      "detail": "build=1 paint_pass=2 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: semantics action changed view state",
+      "source": "runtime",
+      "frame": "3",
+      "detail": "build=3 paint_pass=3 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: dirty region covers most of the surface",
+      "source": "runtime",
+      "frame": "6",
+      "detail": "build=6 paint_pass=4 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: semantics action changed view state",
+      "source": "runtime",
+      "frame": "10",
+      "detail": "build=10 paint_pass=5 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: semantics action changed view state",
+      "source": "runtime",
+      "frame": "14",
+      "detail": "build=14 paint_pass=6 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: semantics action changed view state",
+      "source": "runtime",
+      "frame": "18",
+      "detail": "build=18 paint_pass=7 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: dirty region covers most of the surface",
+      "source": "runtime",
+      "frame": "21",
+      "detail": "build=21 paint_pass=8 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: dirty region covers most of the surface",
+      "source": "runtime",
+      "frame": "25",
+      "detail": "build=25 paint_pass=9 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: dirty region covers most of the surface",
+      "source": "runtime",
+      "frame": "28",
+      "detail": "build=28 paint_pass=10 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "runtime.frame.full_damage",
+      "severity": "Info",
+      "domain": "Runtime",
+      "message": "full-surface frame damage: dirty region covers most of the surface",
+      "source": "runtime",
+      "frame": "32",
+      "detail": "build=32 paint_pass=11 damage=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    },
+    {
+      "code": "renderer.damage_fallback",
+      "severity": "Info",
+      "domain": "Render",
+      "message": "surface capability: full-surface-only",
+      "source": "retained-raster-surface",
+      "detail": "requested=empty; effective=full"
+    }
+  ],
+  "summary": {
+    "steps": 48,
+    "screenshots": 7
+  },
+  "renderer": "skia",
+  "scheme": "light"
+}
