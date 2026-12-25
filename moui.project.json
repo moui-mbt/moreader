@@ -3,7 +3,7 @@
   "id": "moreader",
   "title": "MoReader",
   "module": "moui-mbt/moreader",
-  "mouiVersion": "0.11.2",
+  "mouiVersion": "0.11.3",
   "renderer": "skia",
   "platforms": [
     "web",

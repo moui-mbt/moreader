@@ -1,6 +1,8 @@
 # MoReader
 
-MoReader is a small, local-first RSS reader built as an external-consumer spike for MoUI 0.11.2. Its purpose is to prove that a project created with `moui new` can move through development, inspection, packaging, and validation without cloning MoUI or copying its repository scripts.
+MoReader is a small, local-first RSS reader built as an external-consumer spike for MoUI 0.11.3. Its purpose is to prove that a project created with `moui new` can move through development, inspection, packaging, and validation without cloning MoUI or copying its repository scripts.
+
+The files in `docs/evidence/` and `docs/spike-report.md` preserve the historical MoUI 0.11.2 adoption baseline.
 
 This is intentionally an MVP, not a polished RSS client. It performs no feed fetching, subscription refresh, or push work and has no HTTP client dependency.
 
@@ -23,11 +25,11 @@ Imported `xmlUrl` values are retained only as metadata. They are never requested
 | `linux_skia/` | Native Skia host using real local file services |
 | `web_wasm/` | Static WebGPU/Wasm-GC host and route/async-file hooks |
 | `fixtures/` | Sample OPML and offline article JSON |
-| `docs/evidence/` | Raw agent, packaging, build, and visual evidence |
-| `docs/spike-report.md` | Chain status, friction inventory, and acceptance results |
-| `.moui/dev.mjs` | Generated scaffold dev runner, proven byte-identical to fresh `moui new` output |
+| `docs/evidence/` | Historical MoUI 0.11.2 agent, packaging, build, and visual evidence |
+| `docs/spike-report.md` | Historical MoUI 0.11.2 chain status, friction inventory, and acceptance results |
+| `.moui/dev.mjs` | Generated MoUI 0.11.3 scaffold dev runner, byte-identical to fresh `moui new` output |
 
-`moui.project.json` declares module `moui-mbt/moreader`, id `moreader`, title `MoReader`, renderer `skia`, and platforms `web` and `linux`. Runtime dependencies are pinned to MoUI `0.11.2`.
+`moui.project.json` declares module `moui-mbt/moreader`, id `moreader`, title `MoReader`, renderer `skia`, and platforms `web` and `linux`. Runtime dependencies are pinned to MoUI `0.11.3`.
 
 ## Setup
 
@@ -39,7 +41,13 @@ moon update
 moui doctor --json
 ```
 
-For this spike, the CLI resolved to `moui 0.11.2` at `~/.moon/bin/moui`. If that executable is unavailable, install the CLI from a MoUI checkout as documented:
+For this upgrade, the CLI resolved to `moui 0.11.3` at `~/.moon/bin/moui`. Install that version from Mooncakes:
+
+```sh
+moon install wzzc-dev/moui_cli/cmd/moui@0.11.3
+```
+
+From a MoUI checkout, the equivalent installation is:
 
 ```sh
 cd ~/Code/MoUI
@@ -50,37 +58,32 @@ The legacy `moon run --manifest ~/Code/MoUI/tools/moui/moon.mod` form suggested 
 
 No project-local copy of MoUI's `scripts/` directory is present or required.
 
-### Native Linux prerequisite
+### Native Linux Vulkan linking
 
-MoUI 0.11.2 links the Skia/Linux host with `-lvulkan`. Ubuntu 24.04 provides `libvulkan.so.1` but may omit the unversioned name. The recorded workaround is:
-
-```sh
-ln -sfn /usr/lib/x86_64-linux-gnu/libvulkan.so.1 "$HOME/.local/lib/libvulkan.so"
-export LIBRARY_PATH="$HOME/.local/lib"
-```
-
-Without this workaround, native host build/test fails at link time; see `docs/evidence/05-agent-inspect-link-failure.txt` and `docs/evidence/05b-vulkan-workaround.txt`.
+MoUI 0.11.3 links the Skia/Linux host with `-l:libvulkan.so.1`, so Ubuntu 24.04 only needs `libvulkan1` installed; no unversioned `libvulkan.so` symlink or `LIBRARY_PATH` override is required. `moui doctor --json` reports a linkable loader or remediation. The old 0.11.2 symlink workaround remains as historical evidence in `docs/evidence/05-agent-inspect-link-failure.txt` and `docs/evidence/05b-vulkan-workaround.txt`.
 
 ## Development and checks
 
 ```sh
 moui dev web_wasm --target wasm-gc --once --json
-LIBRARY_PATH="$HOME/.local/lib" moui dev linux_skia --target native --once --json
+moui dev linux_skia --target native --once --json
 
 moon check --target native
 moon check --target wasm-gc
-export LIBRARY_PATH="$HOME/.local/lib"
 moon test --target native
 moon test --target wasm-gc
 
 moon build web_wasm --target wasm-gc
 moon build linux_skia --target native
+moon fmt --check
 ```
+
+The generated runner emits one schema-1 JSON envelope on stdout for `--once --json`; Moon build diagnostics stay on stderr.
 
 Run the native host directly with:
 
 ```sh
-LIBRARY_PATH="$HOME/.local/lib" moon run linux_skia --target native
+moon run linux_skia --target native
 ```
 
 Serve `web_wasm/index.html` over static HTTP and open it in a WebGPU-capable browser. Do not use MoUI's repository scripts for either workflow.
@@ -93,7 +96,7 @@ For native runs from the repository root, `fixtures/sample_feed.json` is loaded 
 moui agent describe --project . --json
 moui agent inspect --project . --json
 moui agent drive --project . --script docs/evidence/drive-script.json --json
-moui agent validate --project . --json
+moui agent validate --project . --checks doctor,build,test --json
 ```
 
 The drive script replays semantic actions and assertions covering:
@@ -105,19 +108,21 @@ The drive script replays semantic actions and assertions covering:
 5. Dark theme toggle and light theme restoration.
 6. Chinese locale switch and translated interface text.
 
-Seven screenshots are stored under `docs/evidence/drive-screenshots/`. The offscreen driver uses an in-memory fake service host seeded with the same local paths; native host wiring uses real `AppEnvironment` file services, and unit tests verify OPML/JSON reads plus read-state write persistence.
+The original seven screenshots are stored under `docs/evidence/drive-screenshots/`. A new drive run writes seven screenshots to `moui-drive/`. The offscreen driver uses an in-memory fake service host seeded with the same local paths; native host wiring uses real `AppEnvironment` file services, and unit tests verify OPML/JSON reads plus read-state write persistence.
 
 ## Packaging
 
 ```sh
-LIBRARY_PATH="$HOME/.local/lib" moui package linux . --json
+moui package linux . --json
 moui package web . --json
 ```
 
 The real packagers produce:
 
-- `dist/linux/Moreader/`: native executable, `run.sh`, desktop entry, and manifest.
-- `dist/web/moreader/`: static `index.html`, Wasm module, runtime files, and manifest.
+- `dist/linux/MoReader/`: native executable, `run.sh`, desktop entry, and manifest.
+- `dist/web/MoReader/`: static `index.html`, Wasm module, runtime files, and manifest.
+
+Both packagers resolve the project identity `MoReader`, validate generated manifests in-process, and emit JSON on stdout while build diagnostics stay on stderr. Positional dry-runs use the same identity and JSON envelope, reporting validation as not-run because no manifest is written.
 
 The unified planner can also be inspected without writing artifacts:
 
@@ -125,33 +130,36 @@ The unified planner can also be inspected without writing artifacts:
 moui package --platform web --platform linux --dry-run --json
 ```
 
-Package output is intentionally gitignored. The observed `Moreader` naming, skipped external manifest validation, and CLI JSON/log mixing are documented below and in MoUI issue #175.
+Package output is intentionally gitignored. The historical 0.11.2 naming, skipped validation, and JSON/log mixing findings remain in `docs/spike-report.md`.
 
 ## Verification status
 
-MoUI 0.11.2 supports `moui verify` only for `android`, `ios`, and `harmonyos`. External `web`/`linux` desktop projects have no supported `moui verify` command:
+MoUI 0.11.3 deliberately reserves `moui verify` for embedded-runtime mobile targets (`android`, `ios`, and `harmonyos`). Desktop and Web acceptance stops at inspect, drive, validate, and packaged artifacts. `moui verify web moreader` and `moui verify linux moreader` exit 2 with a command error explaining that desktop/web runtime verification is not covered:
 
 ```sh
-moui verify web moreader   # exit 2: unsupported platform
-moui verify linux moreader # exit 2: unsupported platform
+moui verify web moreader   # exit 2: desktop/web runtime verification not covered
+moui verify linux moreader # exit 2: desktop/web runtime verification not covered
 ```
 
-`moui agent validate` records verify as skipped and still returns `ok: true`. Do not treat skipped verify as proof of runtime provenance. This is the main unresolved gap in the requested `new → dev → inspect → package → verify` chain and is tracked in MoUI issue #175.
+Since `verify` is a required check, the default `moui agent validate --project . --json` marks it skipped for this external desktop/web project and exits 1 with `error.code = "runtime_evidence_missing"`. Intentional desktop/web validation uses `--checks doctor,build,test`, which exits 0 with doctor, build, and test passing. Do not treat skipped verify as proof of runtime provenance.
 
-## Known scaffold and CLI friction
+## Upgrade notes and remaining limitations
 
-All findings, reproduction outputs, and evidence filenames are consolidated in `docs/spike-report.md` and tracked at [wzzc-dev/MoUI#175](https://github.com/wzzc-dev/MoUI/issues/175):
+MoUI [0.11.3 release notes](https://github.com/wzzc-dev/MoUI/blob/0.11.3/docs/releases/0.11.3.md) address the adoption gaps recorded during the 0.11.2 baseline:
 
-- A stale `0.10.7` executable on the local PATH had to be replaced with the fresh `0.11.2` CLI; doctor does not report executable provenance.
-- The suggested `moon run --manifest ...` fallback is no longer accepted by the current `moon` CLI; use documented `moon install ./moui_cli/cmd/moui` from a checkout.
-- `moui new` rejects any existing target directory, so the scaffold was generated in a fresh temporary path and copied here.
-- The `counter` scaffold omits XML/JSON/i18n/richtext/services wiring needed by this MVP and does not show `program_with_environment` or web async file completion hooks.
-- Native Linux hosting requires the Vulkan symlink workaround above.
-- `virtual_list` nested directly in `column` expanded to full item extent; wrapping it in a fixed-size `frame` restores viewport scrolling.
-- `searchbar` has a fixed 240-by-40 footprint and limited sizing/style options.
-- `moui dev --once --json` and real packaging commands mix build logs before JSON output.
-- Package names ignore `moui.project.json.title`; Linux dry-run ignores `--json`; package manifest validation is skipped because the external project has no MoUI validator script; web packaging emits unrelated native-strip warnings.
+- `moui doctor --json` reports invoked/PATH executable provenance and fails when PATH resolves to a stale or version-mismatched CLI.
+- `moui dev --once --json` emits one schema-1 envelope on stdout and routes build diagnostics to stderr; the generated runner matches fresh 0.11.3 scaffold output.
+- Packaging resolves `MoReader` identity, validates manifests in-process, and keeps diagnostics off stdout.
+- Linux Skia links `libvulkan.so.1` directly and doctor reports the missing-package remediation.
+- The 0.11.3 scaffold now imports services, wires `program_with_environment`, shares the Web route source, and documents the `virtual_list`/`searchbar` contracts.
+
+Remaining limitations:
+
+- Desktop/Web runtime verification is intentionally unsupported; use `moui agent validate --checks doctor,build,test`.
+- `moon run --manifest ...` remains rejected by the current `moon`; install the CLI through Mooncakes or `moon install ./moui_cli/cmd/moui`.
+- `moui new` still requires a non-existing target directory.
+- `virtual_list` still needs a fixed-height `frame` wrapper inside a `column`; `searchbar` retains a fixed 240×40 footprint.
 
 ## Evidence
 
-`docs/evidence/` includes the fresh scaffold, provenance checks, `moui doctor`, dev builds, a 121-node one-frame inspect report, a 48-step/7-screenshot drive report, unified package planning, actual Linux/web package outputs, manifest docs drift, unsupported verify attempts, agent validate, and full native/wasm acceptance command logs.
+`docs/evidence/` preserves the historical 0.11.2 baseline: fresh scaffold, provenance checks, `moui doctor`, dev builds, a 121-node one-frame inspect report, a 48-step/7-screenshot drive report, unified package planning, actual Linux/web package outputs, manifest docs drift, unsupported verify attempts, agent validate, and full native/wasm acceptance command logs. Current 0.11.3 validation was rerun against the upgraded pins and is summarized in the upgrade notes above.
