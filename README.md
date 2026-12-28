@@ -6,6 +6,37 @@ The files in `docs/evidence/` and `docs/spike-report.md` preserve the historical
 
 This is intentionally an MVP, not a polished RSS client. It performs no feed fetching, subscription refresh, or push work and has no HTTP client dependency.
 
+## Screenshots
+
+These screenshots are from the historical MoUI 0.11.2 drive run stored under `docs/evidence/drive-screenshots/`.
+
+<table>
+  <tr>
+    <td>
+      <img src="docs/evidence/drive-screenshots/initial.png" width="420" alt="MoReader initial light-theme list view with local OPML path, three subscriptions, and four offline articles" />
+      <br />
+      Initial light-theme list view with the local OPML path, three subscriptions, and four offline articles.
+    </td>
+    <td>
+      <img src="docs/evidence/drive-screenshots/search-zh.png" width="420" alt="MoReader title search for 中文 filtered to one matching offline article" />
+      <br />
+      Title search for 中文, filtered to one matching offline article.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="docs/evidence/drive-screenshots/article-detail.png" width="420" alt="MoReader Markdown-rendered article detail with metadata, read state, and a Back to list control" />
+      <br />
+      Markdown-rendered article detail with metadata, read state, and a Back to list control.
+    </td>
+    <td>
+      <img src="docs/evidence/drive-screenshots/dark-chinese.png" width="420" alt="MoReader dark theme with Chinese interface labels and four offline articles" />
+      <br />
+      Dark theme with Chinese interface labels and four offline articles.
+    </td>
+  </tr>
+</table>
+
 ## MVP scope
 
 - Import local OPML files by entering a path and activating **Import OPML**.
